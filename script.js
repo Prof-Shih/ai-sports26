@@ -221,38 +221,10 @@ function setupCountdown() {
   window.setInterval(update, 60 * 60 * 1000);
 }
 
-function setupScheduleFocus() {
-  const rows = [...document.querySelectorAll(".schedule-table [role='row']")];
-  const timeNode = document.querySelector("[data-schedule-time]");
-  const titleNode = document.querySelector("[data-schedule-title]");
-  const noteNode = document.querySelector("[data-schedule-note]");
-  if (!rows.length || !timeNode || !titleNode || !noteNode) return;
-
-  function setActive(row) {
-    rows.forEach((item) => item.classList.toggle("is-active", item === row));
-    timeNode.textContent = row.querySelector("time")?.textContent || "";
-    titleNode.textContent = row.querySelector("span")?.textContent || "";
-    noteNode.textContent = row.dataset.note || "";
-  }
-
-  rows.forEach((row) => {
-    row.addEventListener("mouseenter", () => setActive(row));
-    row.addEventListener("focus", () => setActive(row));
-    row.addEventListener("click", () => setActive(row));
-    row.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      setActive(row);
-    });
-  });
-
-  setActive(rows[0]);
-}
-
 function setupReveal() {
   const items = [
     ...document.querySelectorAll(
-      ".section-kicker, .section-grid, .heading-row, .value-grid div, .topic-stage, .topic-card, .deadline-panel, .timeline-item, .schedule-focus, .schedule-table [role='row'], .person-card, .bio-panel, .committee-list span, .history-grid article, .signal-strip div",
+      ".section-kicker, .section-grid, .heading-row, .value-grid div, .topic-stage, .topic-card, .deadline-panel, .timeline-item, .person-card, .bio-panel, .committee-list span, .history-grid article, .signal-strip div",
     ),
   ];
   if (!items.length) return;
@@ -308,6 +280,5 @@ setupHeroMotion();
 setupHeroCanvas();
 setupTopicSpotlight();
 setupCountdown();
-setupScheduleFocus();
 setupReveal();
 setupCardTilt();
