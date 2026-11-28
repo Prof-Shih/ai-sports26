@@ -658,11 +658,19 @@ h3 {
   text-transform: uppercase;
 }
 
+.countdown-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 6px 0 12px;
+}
+
 .deadline-panel strong {
   display: block;
   margin-top: 6px;
-  font-size: 2rem;
+  font-size: 1rem;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .deadline-panel b {
@@ -1293,8 +1301,8 @@ h3 {
     font-size: 1.8rem;
   }
 
-  .deadline-panel strong {
-    font-size: 1.65rem;
+  .countdown-values {
+    gap: 12px 16px;
   }
 
   .schedule-table,
