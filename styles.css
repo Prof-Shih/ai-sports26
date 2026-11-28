@@ -731,6 +731,26 @@ h3 {
   margin-bottom: 18px;
 }
 
+.session-chair {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border-left: 4px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--paper-deep);
+}
+
+.session-chair p {
+  margin: 8px 0 0;
+  color: #536169;
+}
+
+.session-chair .session-chair-label {
+  margin: 0 0 8px;
+  color: #055d68;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
 .schedule-details p + p {
   margin-top: 8px;
 }
