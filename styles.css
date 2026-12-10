@@ -921,7 +921,7 @@ h3 {
 }
 
 .submission-panel .button:disabled,
-.online-meeting .button:disabled {
+.online-meeting .button[aria-disabled="true"] {
   color: #626970;
   background: #e2e5e7;
   border-color: #cbd0d4;

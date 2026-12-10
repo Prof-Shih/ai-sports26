@@ -9,8 +9,8 @@
       content="The Sixth International Workshop on Artificial Intelligence in Sports, proposed for IEEE BigData 2026."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261210a" />
-    <script defer src="script.js?v=20261128c"></script>
+    <link rel="stylesheet" href="styles.css?v=20261210b" />
+    <script defer src="script.js?v=20261210b"></script>
   </head>
   <body>
     <header class="site-header" data-header>
@@ -311,12 +311,15 @@
 
         <div id="online-meeting" class="online-meeting" role="region" aria-labelledby="online-meeting-title">
           <div>
-            <h3 id="online-meeting-title">Online Virtual Meeting</h3>
-            <p id="online-meeting-status">The online meeting link will be posted here before the event. Please check back for the latest information.</p>
+            <h3 id="online-meeting-title">Online Virtual Meeting — Google Meet</h3>
+            <p id="online-meeting-status" aria-live="polite">The Google Meet link will open automatically on December 14, 2026 at 07:45 MST (UTC−07:00) / 22:45 Taipei (UTC+08:00).</p>
             <p>All authors and coauthors are welcome to attend both sessions and join the discussions.</p>
+            <noscript><p>Please enable JavaScript to activate the meeting link at the scheduled time.</p></noscript>
           </div>
-          <!-- Replace this disabled button with a meeting link once the platform URL is confirmed. -->
-          <button class="button" type="button" disabled aria-describedby="online-meeting-status">Join Online Meeting</button>
+          <a class="button primary" role="link" aria-disabled="true" tabindex="-1"
+            aria-describedby="online-meeting-status" target="_blank" rel="noopener noreferrer"
+            data-meeting-link data-meeting-url="https://meet.google.com/wyw-mfpc-nsy"
+            data-opens-at="2026-12-14T22:45:00+08:00">Join Google Meet</a>
         </div>
 
         <div class="session-chair">

@@ -230,6 +230,45 @@ function setupCountdown() {
   window.setInterval(update, 1000);
 }
 
+function setupOnlineMeeting() {
+  const link = document.querySelector("[data-meeting-link]");
+  const status = document.querySelector("#online-meeting-status");
+  if (!link || !status) return;
+
+  // Opens 30 minutes before the supplied Meet event (23:15 Taipei / 08:15 MST).
+  const opensAt = Date.parse(link.dataset.opensAt);
+  const meetingUrl = link.dataset.meetingUrl;
+  const pendingMessage = status.textContent;
+  if (!Number.isFinite(opensAt) || !meetingUrl) return;
+
+  function update() {
+    const isOpen = Date.now() >= opensAt;
+    if (isOpen) {
+      link.href = meetingUrl;
+      link.removeAttribute("aria-disabled");
+      link.removeAttribute("tabindex");
+    } else {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+      link.setAttribute("tabindex", "-1");
+    }
+    const message = isOpen
+      ? "The Google Meet link is now available. Select Join Google Meet to open the meeting in a new tab."
+      : pendingMessage;
+    if (status.textContent !== message) status.textContent = message;
+    return isOpen;
+  }
+
+  link.addEventListener("click", (event) => {
+    if (!update()) event.preventDefault();
+  });
+  update();
+  window.setInterval(update, 1000);
+  document.addEventListener("visibilitychange", update);
+  window.addEventListener("pageshow", update);
+  window.addEventListener("focus", update);
+}
+
 function setupReveal() {
   const items = [
     ...document.querySelectorAll(
@@ -289,5 +328,6 @@ setupHeroMotion();
 setupHeroCanvas();
 setupTopicSpotlight();
 setupCountdown();
+setupOnlineMeeting();
 setupReveal();
 setupCardTilt();
