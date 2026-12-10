@@ -833,6 +833,34 @@ h3 {
   background: #dbeafe;
 }
 
+.online-meeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 24px;
+  scroll-margin-top: 100px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.online-meeting > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.online-meeting h3 {
+  font-size: 1.35rem;
+}
+
+.online-meeting p {
+  margin: 12px 0 0;
+  color: #4c5a60;
+}
+
 .presentation-guidelines {
   margin-top: 28px;
   padding: 24px;
@@ -892,7 +920,8 @@ h3 {
   word-break: break-word;
 }
 
-.submission-panel .button:disabled {
+.submission-panel .button:disabled,
+.online-meeting .button:disabled {
   color: #626970;
   background: #e2e5e7;
   border-color: #cbd0d4;
