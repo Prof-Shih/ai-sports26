@@ -195,45 +195,10 @@ function setupTopicSpotlight() {
   setActive(cards[0]);
 }
 
-function setupCountdown() {
-  const daysNode = document.querySelector("[data-countdown-days]");
-  const hoursNode = document.querySelector("[data-countdown-hours]");
-  const minutesNode = document.querySelector("[data-countdown-minutes]");
-  const statusNode = document.querySelector("[data-countdown-status]");
-  const progressNode = document.querySelector("[data-deadline-progress]");
-  if (!daysNode || !hoursNode || !minutesNode || !statusNode || !progressNode) return;
-
-  const start = new Date("2026-06-12T00:00:00-07:00");
-  const workshopStart = new Date("2026-12-14T08:30:00-07:00");
-
-  function update() {
-    const now = new Date();
-    const remaining = workshopStart.getTime() - now.getTime();
-    const totalMinutes = Math.max(0, Math.floor(remaining / 60000));
-    const days = Math.floor(totalMinutes / 1440);
-    const hours = Math.floor((totalMinutes % 1440) / 60);
-    const minutes = totalMinutes % 60;
-    const total = workshopStart.getTime() - start.getTime();
-    const elapsed = now.getTime() - start.getTime();
-    const progress = Math.max(0, Math.min(100, (elapsed / total) * 100));
-
-    daysNode.textContent = String(days);
-    hoursNode.textContent = String(hours);
-    minutesNode.textContent = String(minutes);
-    statusNode.textContent = remaining > 0
-      ? "Workshop starts: Dec. 14, 2026, 08:30 MST (UTC−07:00)"
-      : "The workshop has started";
-    progressNode.style.setProperty("--deadline-progress", `${progress.toFixed(1)}%`);
-  }
-
-  update();
-  window.setInterval(update, 1000);
-}
-
 function setupReveal() {
   const items = [
     ...document.querySelectorAll(
-      ".section-kicker, .section-grid, .heading-row, .value-grid div, .topic-stage, .topic-card, .deadline-panel, .timeline-item, .person-card, .bio-panel, .committee-list span, .history-grid article, .signal-strip div",
+      ".section-kicker, .section-grid, .heading-row, .value-grid div, .topic-stage, .topic-card, .workshop-closing, .timeline-item, .person-card, .bio-panel, .committee-list span, .history-grid article, .signal-strip div",
     ),
   ];
   if (!items.length) return;
@@ -288,6 +253,5 @@ function setupCardTilt() {
 setupHeroMotion();
 setupHeroCanvas();
 setupTopicSpotlight();
-setupCountdown();
 setupReveal();
 setupCardTilt();
