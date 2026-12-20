@@ -9,8 +9,8 @@
       content="The Sixth International Workshop on Artificial Intelligence in Sports, proposed for IEEE BigData 2026."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261210b" />
-    <script defer src="script.js?v=20261210b"></script>
+    <link rel="stylesheet" href="styles.css?v=meeting-closed" />
+    <script defer src="script.js?v=meeting-closed"></script>
   </head>
   <body>
     <header class="site-header" data-header>
@@ -69,7 +69,7 @@
           <div class="hero-actions" aria-label="Primary links">
             <a class="button primary" href="#topics">Explore Topics</a>
             <a class="button secondary" href="#schedule">View Schedule</a>
-            <a class="button secondary" href="#online-meeting">Online Meeting</a>
+            <button class="button" type="button" disabled aria-describedby="online-meeting-status">Online Meeting</button>
           </div>
         </div>
       </section>
@@ -312,14 +312,9 @@
         <div id="online-meeting" class="online-meeting" role="region" aria-labelledby="online-meeting-title">
           <div>
             <h3 id="online-meeting-title">Online Virtual Meeting — Google Meet</h3>
-            <p id="online-meeting-status" aria-live="polite">The Google Meet link will open automatically on December 14, 2026 at 07:45 MST (UTC−07:00) / 22:45 Taipei (UTC+08:00).</p>
-            <p>All authors and coauthors are welcome to attend both sessions and join the discussions.</p>
-            <noscript><p>Please enable JavaScript to activate the meeting link at the scheduled time.</p></noscript>
+            <p id="online-meeting-status">The Google Meet link is no longer available.</p>
           </div>
-          <a class="button primary" role="link" aria-disabled="true" tabindex="-1"
-            aria-describedby="online-meeting-status" target="_blank" rel="noopener noreferrer"
-            data-meeting-link data-meeting-url="https://meet.google.com/wyw-mfpc-nsy"
-            data-opens-at="2026-12-14T22:45:00+08:00">Join Google Meet</a>
+          <button class="button" type="button" disabled aria-describedby="online-meeting-status">Join Google Meet</button>
         </div>
 
         <div class="session-chair">

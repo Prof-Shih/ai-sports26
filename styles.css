@@ -842,9 +842,9 @@ h3 {
   padding: 24px;
   scroll-margin-top: 100px;
   border: 1px solid var(--line);
-  border-top: 4px solid var(--cyan);
+  border-top: 4px solid #a4abb1;
   border-radius: var(--radius);
-  background: var(--white);
+  background: #f5f6f7;
 }
 
 .online-meeting > div {
@@ -920,8 +920,7 @@ h3 {
   word-break: break-word;
 }
 
-.submission-panel .button:disabled,
-.online-meeting .button[aria-disabled="true"] {
+.button:disabled {
   color: #626970;
   background: #e2e5e7;
   border-color: #cbd0d4;
